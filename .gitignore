@@ -1,0 +1,32 @@
+# Build output
+target/
+bin/
+build/
+out/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Test reports and run artefacts (generated on every run)
+allure-results/
+allure-report/
+test-output/
+reports/
+*.crdownload
+gantt-chart*.xlsx
+
+# Driver binaries (Selenium Manager downloads them)
+chromedriver*
+msedgedriver*
+geckodriver*
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store

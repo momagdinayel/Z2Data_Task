@@ -1,4 +1,4 @@
-@Runner
+@Runner @botBlocked
 Feature: Search fo selenium
 
   Scenario: google selenium an press 2nd link

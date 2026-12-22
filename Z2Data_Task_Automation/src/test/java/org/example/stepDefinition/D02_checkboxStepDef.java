@@ -5,14 +5,11 @@ import io.cucumber.java.en.Then;
 import org.example.pages.P02_checkboxPage;
 import org.testng.Assert;
 
-import java.util.concurrent.TimeUnit;
-
 public class D02_checkboxStepDef {
     P02_checkboxPage ch=new P02_checkboxPage();
     @And("user check first checkbox")
     public void checkbox(){
         ch.checkbox().get(0).click();
-        Hooks.driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
     }
 
     @Then("two boxes are checked")
