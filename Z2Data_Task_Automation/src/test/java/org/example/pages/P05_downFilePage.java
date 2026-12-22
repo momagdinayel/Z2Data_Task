@@ -11,7 +11,7 @@ public class P05_downFilePage {
         //return Hooks.driver.findElement(By.cssSelector("div[class=\"pv\"] div[class=\"dl\"] a[onclick=\"gtag('event','XLSX',{'event_category':'Downloads','event_label': this.href.substr(24) });\"]"));
     }
     public WebElement download(){
-        return Hooks.driver.findElement(By.cssSelector("a[href=\"https://www.vertex42.com/Files/exclusive/gantt-chart_L.xlsx\"]"));
+        return Hooks.driver.findElement(By.cssSelector("a[href=\"https://www.vertex42.com/Files/exclusive/gantt-chart.xlsx\"]"));
     }
 //    public WebElement cookies(){
 //        return Hooks.driver.findElement(By.cssSelector("a[id=\"cc_gotit\"]"));

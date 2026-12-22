@@ -6,7 +6,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.asserts.SoftAssert;
 import java.time.Duration;
-import java.util.concurrent.TimeUnit;
 
 public class D03_dynamicXpathStepDef {
     P03_dynamicXpathPage dyn=new P03_dynamicXpathPage();
@@ -30,6 +29,5 @@ public class D03_dynamicXpathStepDef {
 
             }
         }
-        Hooks.driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
     }
 }

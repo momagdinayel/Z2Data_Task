@@ -9,7 +9,9 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
-import java.util.concurrent.TimeUnit;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.io.File;
+import java.time.Duration;
 
 public class D05_downFileStepDef {
     P05_downFilePage dn=new P05_downFilePage();
@@ -17,24 +19,28 @@ public class D05_downFileStepDef {
     public void on_pressExcel() {
         JavascriptExecutor js=(JavascriptExecutor)Hooks.driver;
         js.executeScript("arguments[0].scrollIntoView();",dn.excelBtn());
-        Hooks.driver.manage().timeouts().implicitlyWait(1, TimeUnit.SECONDS);
-        dn.excelBtn().click();
-        Hooks.driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        // JS click: a full-page Google ad interstitial (#google_vignette) swallows a native click now that the ad-blocker extension is inert
+        js.executeScript("arguments[0].click();",dn.excelBtn());
     }
 
     @And("get download page and download to project folders")
-    public void download() throws InterruptedException {
+    public void download() {
         JavascriptExecutor js= (JavascriptExecutor) Hooks.driver;
+        File xlsx=Hooks.DOWNLOAD_DIR.resolve("gantt-chart.xlsx").toFile();
+        File partial=Hooks.DOWNLOAD_DIR.resolve("gantt-chart.xlsx.crdownload").toFile();
+        xlsx.delete(); // a leftover from an earlier run would make Chrome save "gantt-chart (1).xlsx"
+        // the Excel button leads to a separate download page: wait for it to load
+        new WebDriverWait(Hooks.driver, Duration.ofSeconds(30)).until(d -> !d.findElements(org.openqa.selenium.By.cssSelector("a[href=\"https://www.vertex42.com/Files/exclusive/gantt-chart.xlsx\"]")).isEmpty());
         js.executeScript("arguments[0].scrollIntoView();",dn.download());
         dn.download().click();
-        Thread.sleep(15000);
+        // wait until Chrome has finished writing the file instead of sleeping a fixed 15 seconds
+        new WebDriverWait(Hooks.driver, Duration.ofSeconds(30)).until(d -> xlsx.exists() && !partial.exists());
     }
 
     @Then("^open and assert rows count after excluding header will be \"(.*)\" start from row \"(.*)\" till end row$")
     public void rowCount(int expected,int n){
-        String projectpath=System.getProperty("user.dir");
         try{
-            XSSFWorkbook workbook=new XSSFWorkbook(projectpath+"\\src\\main\\resources\\gantt-chart_L.xlsx");
+            XSSFWorkbook workbook=new XSSFWorkbook(Hooks.DOWNLOAD_DIR.resolve("gantt-chart.xlsx").toString());
             XSSFSheet sheet=workbook.getSheet("GanttChart");
             int rowCount=sheet.getPhysicalNumberOfRows();
             System.out.println("Total row count is: "+rowCount);
